@@ -1,0 +1,384 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f5f2;
+    color: #030000;
+}
+
+/* Üst Bar */
+.ust-bar {
+    background-color: #08033b;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.ust-sol {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.menu-btn {
+    background: rgba(86, 72, 72, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.menu-btn:hover {
+    background: rgba(86, 72, 72, 0.2);
+}
+
+#arama-kutusu {
+    padding: 9px 15px;
+    border-radius: 20px;
+    border: none;
+    width: 260px;
+    max-width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+/* Sol Açılır Menü */
+.yan-menu {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 280px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    z-index: 200;
+    transition: left 0.3s ease;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.yan-menu.acik {
+    left: 0;
+}
+
+.menu-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #d6cecd;
+}
+
+.kapat-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #494646;
+}
+
+.kategori-listesi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kategori-listesi hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 6px 0;
+}
+
+.kat-btn {
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.kat-btn:hover, .kat-btn.aktif {
+    background-color: #fdebd0;
+    color: #554d4b;
+    font-weight: bold;
+}
+
+.arka-plan {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 150;
+}
+
+.arka-plan.goster {
+    display: block;
+}
+
+/* Ana Container */
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.anket-kutusu {
+    background: linear-gradient(135deg, #fff6eb, #ffffff);
+    border: 2px solid #404641;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.anket-ust h2 {
+    color: #404641;
+    margin-bottom: 6px;
+}
+
+.anket-ust p {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.soru-metni {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.secenekler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.secenek-btn {
+    background-color: #ffffff;
+    border: 2px solid #545151;
+    color: #545151;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.secenek-btn:hover {
+    background-color: #8b8784;
+    color: white;
+}
+
+.oneri-sonuc {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 5px solid #27ae60;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.liste-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.tarif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.tarif-karti {
+    background: rgb(255, 255, 255);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.tarif-karti:hover {
+    transform: translateY(-4px);
+}
+
+.tarif-gorsel {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.kart-govde {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.ulke-rozet {
+    display: inline-block;
+    background: #fef5e7;
+    color: #262a27;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    width: fit-content;
+}
+
+.kart-govde h3 {
+    margin-bottom: 6px;
+    font-size: 1.2rem;
+}
+
+.sure {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.aciklama {
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.kart-butonlar {
+    display: flex;
+    gap: 8px;
+}
+
+.buton-link, .detay-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+}
+
+.detay-btn {
+    background-color: #4f4242;
+    color: white;
+}
+
+.buton-link {
+    background-color: #2e2e2d;
+    color: white;
+}
+
+.detay-btn:hover, .buton-link:hover {
+    opacity: 0.88;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.acik {
+    display: flex;
+}
+
+.modal-icerik {
+    background: white;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    position: relative;
+}
+
+.modal-kapat {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.modal-gorsel {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.modal-bilgi {
+    padding: 22px;
+}
+
+.modal-bilgi h2 {
+    margin: 8px 0;
+}
+
+.modal-ozet {
+    color:#989270;
+    margin-bottom: 16px;
+}
+
+.modal-bilgi h3 {
+    margin: 14px 0 8px;
+    color: #faf9f6;
+}
+
+.modal-bilgi ul, .modal-bilgi ol {
+    padding-left: 20px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.youtube-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+}

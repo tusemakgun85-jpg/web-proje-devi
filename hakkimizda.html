@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda & Tarif Gönder - Dünya & Türkiye Tarif Kitabı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="ust-sol">
+            <h1 class="logo"><i><b>TARİF KİTABI</b></i></h1>
+        </div>
+
+        <nav class="ust-sol">
+            <a href="index.html" class="menu-btn" style="text-decoration: none;">Ana Sayfa</a>
+            <a href="ipuclari.html" class="menu-btn" style="text-decoration: none;">Mutfak Rehberi</a>
+            <a href="hakkimizda.html" class="menu-btn" style="text-decoration: none; background: rgba(255,255,255,0.25);">Hakkımızda & Tarif Gönder</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="anket-kutusu">
+            <div class="anket-ust">
+                <h2>Hakkımızda</h2>
+                <p><i>Türk ve Dünya mutfağının en sevilen lezzetlerini tek bir dijital kitapta topluyoruz.</i></p>
+            </div>
+            <p class="aciklama">
+                <strong>Dünya & Türkiye Tarif Kitabı</strong>, mutfağa yeni başlayanlardan farklı kültürlerin yemeklerini denemek isteyenlere kadar herkes için hazırlanmış kapsamlı bir yemek rehberidir. Akıllı yemek öneri anketi, kategori filtreleme ve adım adım tarif anlatımlarıyla mutfakta geçirdiğiniz zamanı keyifli hale getirmeyi amaçlıyoruz.
+            </p>
+        </section>
+
+        <section class="anket-kutusu">
+            <div class="anket-ust">
+                <h2>Kendi Tarifini Gönder</h2>
+                <p><i>Sitemizde yayınlanmasını istediğiniz özel tarifinizi bizimle paylaşın</i></p>
+            </div>
+
+            <form id="tarif-gonder-form" style="display: flex; flex-direction: column; gap: 12px;">
+                <label class="soru-metni" style="margin-bottom: 0;" for="ad">Adınız Soyadınız:</label>
+                <input type="text" id="ad" placeholder="****" required style="padding: 10px; border-radius: 8px; border: 1px solid #571f1f;">
+                <label class="soru-metni" style="margin-bottom: 0;" for="tarif-adi">Tarif Adı:</label>
+                <input type="text" id="tarif-adi" placeholder="*****" required style="padding: 10px; border-radius: 8px; border: 1px solid #852828;">
+                <label class="soru-metni" style="margin-bottom: 0;" for="kategori">Kategori:</label>
+                <select id="kategori" style="padding: 10px; border-radius: 8px; border: 1px solid #872222; background: white;">
+                    <option value="Türk Mutfağı">Türk Mutfağı</option>
+                    <option value="Dünya Mutfağı">Dünya Mutfağı</option>
+                    <option value="Çorbalar">Çorbalar</option>
+                    <option value="Ana Yemekler">Ana Yemekler</option>
+                    <option value="Tatlılar">Tatlılar</option>
+                    <option value="İçecekler">İçecekler</option>
+                </select>
+
+                <label class="soru-metni" style="margin-bottom: 0;" for="detay">Malzemeler ve Hazırlanışı:</label>
+                <textarea id="detay" rows="5" placeholder="Lütfen tarifinizi adımlarıyla beraber yazınız" required style="padding: 10px; border-radius: 8px; border: 1px solid #572222;"></textarea>
+
+                <button type="submit" class="detay-btn" style="padding: 12px; font-size: 1rem; margin-top: 8px;">Tarifi Gönder</button>
+            </form>
+        </section>
+    </main>
+<script>
+        document.getElementById('tarif-gonder-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Teşekkürler! Tarifiniz başarıyla gönderildi.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

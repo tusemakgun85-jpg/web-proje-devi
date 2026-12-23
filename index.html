@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dünya & Türkiye Tarif Kitabı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="ust-sol">
+            <button id="menu-ac-btn" class="menu-btn" aria-label="Menüyü Aç">Kategoriler</button>
+            <h1 id="ana-sayfa-link" class="logo"><i><b>TARİF KİTABI</b></i></h1>
+        </div>
+
+        <nav class="ust-sol">
+            <a href="index.html" class="menu-btn" style="text-decoration: none; background: rgba(122, 8, 8, 0.25);">Ana Sayfa</a>
+            <a href="ipuclari.html" class="menu-btn" style="text-decoration: none;">Mutfak Rehberi</a>
+            <a href="hakkimizda.html" class="menu-btn" style="text-decoration: none;">Hakkımızda & Tarif Gönder</a>
+        </nav>
+
+        <div>
+            <input type="text" id="arama-kutusu" placeholder="Yemek, ülke veya kategori ara...">
+        </div>
+    </header>
+
+    <aside id="yan-menu" class="yan-menu">
+        <div class="menu-baslik">
+            <h2>Kategoriler</h2>
+            <button id="menu-kapat-btn" class="kapat-btn">✕</button>
+        </div>
+        <nav class="kategori-listesi">
+            <button class="kat-btn aktif" data-kategori="Tümü"><b>Tüm Tarifler</b></button>
+            <button class="kat-btn" data-kategori="Türk Mutfağı"><b>Türk Mutfağı Tarifleri</b></button>
+            <button class="kat-btn" data-kategori="Dünya Mutfağı"><b>Dünya Mutfağı Tarifleri</b></button>
+            <hr>
+            <button class="kat-btn" data-kategori="Çorbalar">Çorbalar</button>
+            <button class="kat-btn" data-kategori="Ara Sıcaklar">Ara Sıcaklar</button>
+            <button class="kat-btn" data-kategori="Ana Yemekler">Ana Yemekler</button>
+            <button class="kat-btn" data-kategori="Soğuk & Sıcak Mezeler">Soğuk & Sıcak Mezeler</button>
+            <button class="kat-btn" data-kategori="Tatlılar">Tatlılar</button>
+            <button class="kat-btn" data-kategori="İçecekler">İçecekler</button>
+            <hr>
+            <a href="ipuclari.html" class="kat-btn" style="text-decoration: none;"><b>Mutfak Rehberi</b></a>
+            <a href="hakkimizda.html" class="kat-btn" style="text-decoration: none;"><b>Hakkımızda & Tarif Gönder</b></a>
+        </nav>
+    </aside>
+    <div id="menu-arka-plan" class="arka-plan"></div>
+
+    <main class="container">
+        <section class="anket-kutusu">
+            <div class="anket-ust">
+                <h2>Bugün Ne Yemek İstersiniz?</h2>
+                <p><i>3 kısa soruyu yanıtla, sana en uygun tarifi hemen bulalım</i></p>
+            </div>
+            <div id="anket-icerik"></div>
+        </section>
+        <div class="liste-baslik">
+            <h2 id="aktif-baslik">Tüm Tarifler</h2>
+            <span id="tarif-sayisi"></span>
+        </div>
+
+        <section id="tarif-grid" class="tarif-grid"></section>
+    </main>
+
+    <div id="tarif-modal" class="modal">
+        <div class="modal-icerik">
+            <button id="modal-kapat" class="modal-kapat">✕</button>
+            <img id="modal-resim" src="" alt="" class="modal-gorsel">
+            <div class="modal-bilgi">
+                <span id="modal-ulke" class="ulke-rozet"></span>
+                <h2 id="modal-baslik"></h2>
+                <p id="modal-ozet" class="modal-ozet"></p>
+                
+                <h3>Malzemeler</h3>
+                <ul id="modal-malzemeler"></ul>
+
+                <h3>Hazırlanışı</h3>
+                <ol id="modal-yapilis"></ol>
+
+                <a id="modal-youtube" href="#" target="_blank" rel="noopener noreferrer" class="buton-link youtube-btn">
+                    Videoyu İzle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
